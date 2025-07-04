@@ -2,7 +2,11 @@
 
 // The BASE_URL should point to the root of your *backend API*, including the /api prefix.
 
-const BASE_URL = 'https://xpence-tracker-app.onrender.com/api'; // <-- CORRECTED: Added /api
+//const BASE_URL = 'https://xpence-tracker-app.onrender.com/api'; // <-- CORRECTED: Added /api
+// Make sure this exactly matches your Render service URL + the /api prefix you use in server.js.
+// Example: https://xpence-tracker-app.onrender.com/api
+const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001/api';
+// <-- CORRECTED: Added /api
 
 
 export async function getTransactions() {
@@ -47,34 +51,3 @@ export const deleteTransaction = async (id) => {
   return true; // Or return data if your backend sends a confirmation message
 };
 
-
-// // client/src/api.js
-// const BASE_URL = 'https://xpence-tracker-app.onrender.com'; // Use relative path for Vite proxy
-
-// export async function getTransactions() {
-//   const res = await fetch(`${BASE_URL}/transactions`);
-//   if (!res.ok) throw new Error('Failed to fetch transactions');
-//   return res.json();
-// }
-
-// export async function addTransaction(transaction) {
-//   const res = await fetch(`${BASE_URL}/transactions`, {
-//     method: 'POST',
-//     headers: {
-//       'Content-Type': 'application/json',
-//     },
-//     body: JSON.stringify(transaction),
-//   });
-  
-//   if (!res.ok) throw new Error('Failed to add transaction');
-//   return res.json();
-// }
-
-
-// export const deleteTransaction = async (id) => {
-//   const res = await fetch(`https://xpence-tracker-app.onrender.com/transactions/${id}`, {
-//     method: 'DELETE',
-//   });
-//   if (!res.ok) throw new Error('Failed to delete transaction');
-//   return true;
-// };
