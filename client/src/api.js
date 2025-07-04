@@ -5,7 +5,7 @@
 //const BASE_URL = 'https://xpence-tracker-app.onrender.com/api'; // <-- CORRECTED: Added /api
 // Make sure this exactly matches your Render service URL + the /api prefix you use in server.js.
 // Example: https://xpence-tracker-app.onrender.com/api
-const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001/api';
+export const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001/api';
 // <-- CORRECTED: Added /api
 
 

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { BASE_URL } from '../api';
 
 function TransactionForm({ onAdd }) {
   const [title, setTitle] = useState('');
@@ -23,7 +24,7 @@ function TransactionForm({ onAdd }) {
     };
 
     try {
-      const res = await fetch('http://localhost:5001/api/transactions', {
+      const res = await fetch(`${BASE_URL}/transactions`  , {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(newTransaction),
