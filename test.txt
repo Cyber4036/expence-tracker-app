@@ -11,3 +11,6 @@ curl -X POST \
 
 
      https://xpence-tracker-app.onrender.com
+     https://xpence-tracker-app.onrender.com
+
+     https://fascinating-mermaid-361146.netlify.app/
